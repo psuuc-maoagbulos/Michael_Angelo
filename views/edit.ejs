@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Student</title>
+    <link rel="stylesheet" >
+</head>
+<body>
+    <div class="container">
+        <h1>Edit Student</h1>
+        <form action="/users/<%= user._id %>" method="POST">
+            <div class="form-group">
+                <label>Name:</label>
+                <input type="text" name="name" value="<%= user.name %>">
+                <% if (errors?.name) { %>
+                    <p class="error"><%= errors.name.message %></p>
+                <% } %>
+            </div>
+            
+            <div class="form-group">
+                <label>Age:</label>
+                <input type="number" name="age" value="<%= user.age %>">
+                <% if (errors?.age) { %>
+                    <p class="error"><%= errors.age.message %></p>
+                <% } %>
+            </div>
+            
+            <div class="form-group">
+                <label>Course:</label>
+                <select name="course">
+                    <option value="">-- Select --</option>
+                    <option value="BSIT" <%= user.course === "BSIT" ? "selected" : "" %>>BSIT</option>
+                    <option value="BSCS" <%= user.course === "BSCS" ? "selected" : "" %>>BSCS</option>
+                    <option value="BMMA" <%= user.course === "BMMA" ? "selected" : "" %>>BMMA</option>
+                    <option value="BSEDU" <%= user.course === "BSEDU" ? "selected" : "" %>>BSEDU</option>
+                </select>
+                <% if (errors?.course) { %>
+                    <p class="error"><%= errors.course.message %></p>
+                <% } %>
+            </div>
+            
+            <button type="submit">Update</button>
+            <a href="/users">Back to Students List</a>
+        </form>
+    </div>
+</body>
+</html>

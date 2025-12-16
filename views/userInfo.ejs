@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Details</title>
+    <link rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1>Student Details</h1>
+        <div class="user-details">
+            <p><strong>Name:</strong> <%= user.name %></p>
+            <p><strong>Age:</strong> <%= user.age %></p>
+            <p><strong>Course:</strong> <%= user.course %></p>
+            <p><strong>Created At:</strong> <%= new Date(user.createdAt).toLocaleDateString() %></p>
+        </div>
+        <div class="actions">
+            <a href="/users">Back to Students List</a>
+        </div>
+    </div>
+</body>
+</html>

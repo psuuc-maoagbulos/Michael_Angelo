@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Students List</title>
+    <link rel="stylesheet" >
+</head>
+<body>
+    <div class="container">
+        <h1>Students List</h1>
+        <table border="1">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Course</th>
+                    <th>Created At</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% users.forEach(user => { %>
+                <tr>
+                    <td><a href="/users/<%= user._id %>"><%= user.name %></a></td>
+                    <td><%= user.age %></td>
+                    <td><%= user.course %></td>
+                    <td><%= new Date(user.createdAt).toLocaleDateString() %></td>
+                    <td>
+                        <a href="/users/<%= user._id %>/edit">Edit</a>
+                        <form method="POST" action="/users/<%= user._id %>/delete" onsubmit="return confirm('Delete <%= user.name %>?')" style="display: inline;">
+                            <button type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                <% }) %>
+            </tbody>
+        </table>
+        <a href="/users/new">Add New Student</a>
+    </div>
+</body>
+</html>
